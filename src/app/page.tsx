@@ -126,7 +126,8 @@ export default function Accueil() {
         <Hero />
 
         <section id="apropos" className="section" aria-labelledby="titre-apropos">
-          <div className="conteneur grille-2 items-start !gap-8">
+          {/* Une seule colonne : titre puis texte, sans vide à côté du titre. */}
+          <div className="conteneur flex flex-col gap-6">
             <EnTeteSection
               surTitre="À propos"
               id="titre-apropos"
@@ -136,7 +137,7 @@ export default function Accueil() {
                 </>
               }
             />
-            <div className="flex flex-col gap-4">
+            <div className="flex max-w-[760px] flex-col gap-4">
               <p className="m-0 text-xl leading-[1.6]">
                 Développeur web et mobile basé au Bénin, j’aide les entreprises à bâtir leur présence en ligne grâce
                 à des sites et des applications modernes, conçus sur mesure. Je travaille avec des clients partout, à

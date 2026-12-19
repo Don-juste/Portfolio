@@ -17,10 +17,10 @@ const CHIFFRES = [
 
 export default function Hero() {
   return (
-    <section className="section overflow-hidden !pb-0">
+    <section className="section section-hero overflow-hidden !pb-0">
       <div className="conteneur">
         <div className="grille-hero">
-          <div className="flex flex-col gap-[22px] pb-6">
+          <div className="hero-texte flex flex-col gap-[22px] pb-6">
             <h1 className="titre-1">
               Développeur
               <br />

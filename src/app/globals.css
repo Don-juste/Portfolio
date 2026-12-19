@@ -430,10 +430,17 @@ body {
   .titre-2 {
     font-size: 48px;
   }
+  /* Le texte part du haut, au niveau des logos : il est visible dès l'arrivée sur la page. */
   .grille-hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 48px;
-    align-items: center;
+    align-items: start;
+  }
+  .section-hero {
+    padding-top: 40px;
+  }
+  .hero-texte {
+    padding-top: 72px;
   }
   .grille-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
