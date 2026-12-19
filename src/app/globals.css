@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+/* Charte : bleu nuit pour le texte et les boutons, orange pour l'accent, fond crème (jamais blanc pur). */
+@theme {
+  --color-nuit: #0e1e3f;
+  --color-nuit-clair: #1b3263;
+  --color-orange: #ff7a1a;
+  --color-orange-fonce: #e5620a;
+  --color-orange-pale: #ffe9d6;
+  --color-creme: #fbf7f1;
+  --color-beige: #f4eee5;
+  --color-gris: #4a5568;
+  --color-bordure: #e7dfd3;
+  --color-whatsapp: #1da851;
+  --font-titre: var(--police-sora), system-ui, sans-serif;
+  --font-sans: var(--police-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* La barre collée en haut ne cache pas le titre de la section visée. */
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--color-creme);
+  color: var(--color-nuit);
+  font-family: var(--font-sans);
+}
+
+/* Dans @layer base : les boutons et les classes Tailwind gardent leur propre couleur au survol. */
+@layer base {
+  a:hover {
+    color: var(--color-orange-fonce);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Mise en page ---------- */
+
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.titre-1,
+.titre-2 {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 800;
+  color: var(--color-nuit);
+}
+
+.titre-1 {
+  font-size: 44px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.titre-2 {
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sur-titre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-orange-fonce);
+}
+
+.sur-titre::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--color-orange);
+}
+
+.grille-hero,
+.grille-2,
+.grille-4,
+.grille-pied {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.carte {
+  background: #ffffff;
+  border: 1px solid var(--color-bordure);
+  border-radius: 20px;
+}
+
+/* ---------- Boutons en pilule ---------- */
+/* Dans @layer components : « hidden » de Tailwind peut masquer un bouton. */
+@layer components {
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 2px solid var(--color-nuit);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .bouton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(14, 30, 63, 0.18);
+  }
+
+  .bouton:active {
+    transform: scale(0.97);
+  }
+
+  .bouton-plein,
+  .bouton-plein:hover {
+    background: var(--color-nuit);
+    color: #ffffff;
+  }
+
+  .bouton-contour,
+  .bouton-contour:hover {
+    background: transparent;
+    color: var(--color-nuit);
+  }
+
+  .bouton-blanc,
+  .bouton-blanc:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-nuit);
+  }
+}
+
+/* ---------- Barre de navigation « liquid glass » ---------- */
+
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 0;
+}
+
+/* Dans @layer components : les utilitaires Tailwind de position gardent la main. */
+@layer components {
+  .verre {
+    position: relative;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+      inset 0 0 18px rgba(255, 255, 255, 0.35),
+      0 12px 32px rgba(14, 30, 63, 0.14),
+      0 2px 6px rgba(14, 30, 63, 0.06);
+  }
+
+  /* Le reflet en diagonale, comme sur du verre. */
+  .verre::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%),
+      radial-gradient(120% 140% at 12% -20%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%);
+  }
+}
+
+/* Navigateur sans flou, ou visiteur qui a demandé moins de transparence : fond presque opaque. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .verre {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .verre {
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.lien-nav {
+  position: relative;
+  padding: 8px 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-nuit);
+  text-decoration: none;
+}
+
+.lien-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.lien-nav:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Photo et logos qui tournent ---------- */
+
+/* Les tailles suivent la largeur de la photo (cqw), pas l'écran : les logos restent autour de la tête. */
+.photo {
+  position: relative;
+  width: min(78%, 420px);
+  container-type: inline-size;
+}
+
+.orbite {
+  position: absolute;
+  left: 50%;
+  bottom: 100cqw;
+  width: 0;
+  height: 0;
+  --rayon: 63cqw;
+  --pastille: clamp(40px, 15cqw, 62px);
+}
+
+.orbite-tour {
+  position: absolute;
+  inset: 0;
+  animation: tourner 48s linear infinite;
+}
+
+.orbite-logo {
+  position: absolute;
+  left: calc(var(--pastille) / -2);
+  top: calc(var(--pastille) / -2);
+  width: var(--pastille);
+  height: var(--pastille);
+  transform: rotate(var(--angle)) translateX(var(--rayon)) rotate(calc(var(--angle) * -1));
+}
+
+.orbite-logo:hover,
+.orbite-logo:focus-within {
+  z-index: 3;
+}
+
+/* Contre-rotation : chaque logo reste droit pendant que le cercle tourne. */
+.pastille {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(14, 30, 63, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tourner 48s linear infinite reverse;
+}
+
+.pastille svg {
+  width: 58%;
+  height: 58%;
+}
+
+.orbite:hover .orbite-tour,
+.orbite:hover .pastille,
+.orbite:focus-within .orbite-tour,
+.orbite:focus-within .pastille {
+  animation-play-state: paused;
+}
+
+.bulle-nom {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%) translateY(-4px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-nuit);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+  box-shadow: 0 6px 16px rgba(14, 30, 63, 0.25);
+}
+
+.pastille:hover .bulle-nom,
+.pastille:focus-visible .bulle-nom {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Bandeaux de projets qui défilent ---------- */
+
+.bandeau {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.bandeau::-webkit-scrollbar {
+  display: none;
+}
+
+/* Le contenu est en double : aller de 0 à -50 % ramène exactement au début, sans saut. */
+.bandeau-piste {
+  display: flex;
+  width: max-content;
+  padding: 6px 0 10px;
+  animation: defiler 60s linear infinite;
+}
+
+.bandeau-droite .bandeau-piste {
+  animation-direction: reverse;
+}
+
+.bandeau:hover .bandeau-piste,
+.bandeau:focus-within .bandeau-piste {
+  animation-play-state: paused;
+}
+
+.bandeau-carte {
+  flex: 0 0 auto;
+  width: 300px;
+  padding-right: 20px;
+  display: flex;
+}
+
+.bandeau-carte > article {
+  flex: 1;
+}
+
+@keyframes defiler {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.description-courte {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.55em * 3);
+}
+
+/* ---------- Assistant ---------- */
+
+.assistant-fenetre {
+  position: fixed;
+  right: 16px;
+  bottom: 88px;
+  width: calc(100% - 32px);
+  max-width: 380px;
+  z-index: 50;
+}
+
+.assistant-bulle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 51;
+}
+
+.assistant-bulle-texte {
+  display: none;
+}
+
+.defile-sans-barre {
+  scrollbar-width: none;
+}
+
+.defile-sans-barre::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Ordinateur (900 px et plus) ---------- */
+
+@media (min-width: 900px) {
+  .conteneur {
+    padding: 0 56px;
+  }
+  .section {
+    padding: 104px 0;
+  }
+  .barre {
+    padding: 16px 0;
+  }
+  .titre-1 {
+    font-size: 80px;
+  }
+  .titre-2 {
+    font-size: 48px;
+  }
+  .grille-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .grille-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .grille-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .grille-pied {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 48px;
+  }
+  .bandeau-carte {
+    width: 380px;
+    padding-right: 28px;
+  }
+  .bandeau-apps .bandeau-carte {
+    width: 340px;
+  }
+  .assistant-fenetre {
+    right: 32px;
+    bottom: 108px;
+  }
+  .assistant-bulle {
+    right: 32px;
+    bottom: 32px;
+  }
+  .assistant-bulle-texte {
+    display: inline;
+  }
+}
+
+/* Entre 900 et 1100 px, 4 colonnes seraient trop étroites : 2 colonnes. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .grille-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
