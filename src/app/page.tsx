@@ -181,21 +181,23 @@ export default function Accueil() {
                     <PastilleRonde Icone={Icone} />
                     {titre}
                   </h3>
-                  <ul className="flex flex-wrap gap-2.5">
+                  {/* Grille de 2 colonnes égales : des pastilles alignées, sans trous.
+                      Un outil seul, ou avec une description (sur téléphone), prend toute la largeur. */}
+                  <ul className="grid grid-cols-2 gap-2.5">
                     {outils.map((o) => (
                       <li
                         key={o.nom}
-                        className="flex items-center gap-3 rounded-[14px] border border-bordure bg-white py-2.5 pr-3.5 pl-2.5"
+                        className={`flex min-w-0 items-center gap-2.5 rounded-[14px] border border-bordure bg-white py-2 pr-3 pl-2 ${outils.length === 1 ? "col-span-2" : o.detail ? "col-span-2 min-[900px]:col-span-1" : ""}`}
                       >
                         <span
-                          className="flex size-[42px] shrink-0 items-center justify-center rounded-xl bg-creme text-orange-fonce"
+                          className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-creme text-orange-fonce min-[900px]:size-[42px] min-[900px]:rounded-xl"
                           aria-hidden="true"
                         >
-                          {o.logo ? <LogoOutil nom={o.logo} taille={26} /> : o.Icone && <o.Icone size={22} />}
+                          {o.logo ? <LogoOutil nom={o.logo} taille={24} /> : o.Icone && <o.Icone size={20} />}
                         </span>
-                        <span className="flex flex-col gap-0.5">
-                          <span className="text-base font-bold">{o.nom}</span>
-                          {o.detail && <span className="text-[13px] text-gris">{o.detail}</span>}
+                        <span className="flex min-w-0 flex-col gap-0.5">
+                          <span className="text-[15px] font-bold min-[900px]:text-base">{o.nom}</span>
+                          {o.detail && <span className="text-[13px] leading-snug text-gris">{o.detail}</span>}
                         </span>
                       </li>
                     ))}
