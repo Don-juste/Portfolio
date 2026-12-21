@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   Globe,
   Mail,
@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import Apparitions from "@/composants/Apparitions";
 import Assistant from "@/composants/Assistant";
 import Bandeau from "@/composants/Bandeau";
 import { CarteApp, CarteSite } from "@/composants/CartesProjets";
@@ -93,9 +94,14 @@ const ETAPES = [
   },
 ];
 
+// Dans une grille, chaque carte apparaît 90 ms après la précédente.
+function delai(i: number): CSSProperties {
+  return { "--delai": `${i * 90}ms` } as CSSProperties;
+}
+
 function EnTeteSection({ surTitre, titre, id }: { surTitre: string; titre: ReactNode; id: string }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-apparition>
       <p className="sur-titre m-0">{surTitre}</p>
       <h2 id={id} className="titre-2">
         {titre}
@@ -137,7 +143,7 @@ export default function Accueil() {
                 </>
               }
             />
-            <div className="grille-2 items-start">
+            <div className="grille-2 items-start" data-apparition>
               <p className="m-0 text-xl leading-[1.6]">
                 Développeur web et mobile basé au Bénin, j’aide les entreprises à bâtir leur présence en ligne grâce
                 à des sites et des applications modernes, conçus sur mesure. Je travaille avec des clients partout, à
@@ -155,8 +161,8 @@ export default function Accueil() {
           <div className="conteneur flex flex-col gap-8">
             <EnTeteSection surTitre="Services" id="titre-services" titre="Ce que je fais pour vous" />
             <ul className="grille-4">
-              {SERVICES.map(({ Icone, titre, texte }) => (
-                <li key={titre} className="carte flex flex-col gap-3.5 p-[26px]">
+              {SERVICES.map(({ Icone, titre, texte }, i) => (
+                <li key={titre} className="carte flex flex-col gap-3.5 p-[26px]" data-apparition style={delai(i)}>
                   <span
                     className="flex size-[52px] items-center justify-center rounded-2xl bg-orange-pale text-orange-fonce"
                     aria-hidden="true"
@@ -175,8 +181,8 @@ export default function Accueil() {
           <div className="conteneur flex flex-col gap-8">
             <EnTeteSection surTitre="Compétences" id="titre-competences" titre="Mes outils" />
             <div className="grille-2">
-              {COMPETENCES.map(({ Icone, titre, outils }) => (
-                <div key={titre} className="carte flex flex-col gap-4 !rounded-[22px] p-[22px]">
+              {COMPETENCES.map(({ Icone, titre, outils }, i) => (
+                <div key={titre} className="carte flex flex-col gap-4 !rounded-[22px] p-[22px]" data-apparition style={delai(i)}>
                   <h3 className="m-0 flex items-center gap-2.5 font-titre text-xl font-bold">
                     <PastilleRonde Icone={Icone} />
                     {titre}
@@ -217,7 +223,7 @@ export default function Accueil() {
             <EnTeteSection surTitre="Projets" id="titre-projets" titre="Mes projets" />
           </div>
 
-          <div className="conteneur flex w-full items-center gap-2.5">
+          <div className="conteneur flex w-full items-center gap-2.5" data-apparition>
             <PastilleRonde Icone={Globe} taille={40} />
             <h3 className="m-0 font-titre text-[22px] font-bold">
               Sites web <span className="font-semibold text-gris">({SITES.length})</span>
@@ -229,7 +235,7 @@ export default function Accueil() {
             cartes={SITES.map((p) => ({ cle: p.nom, contenu: <CarteSite projet={p} /> }))}
           />
 
-          <div className="conteneur mt-4 flex w-full items-center gap-2.5">
+          <div className="conteneur mt-4 flex w-full items-center gap-2.5" data-apparition>
             <PastilleRonde Icone={Smartphone} taille={40} />
             <h3 className="m-0 font-titre text-[22px] font-bold">
               Applications mobiles <span className="font-semibold text-gris">({APPS.length})</span>
@@ -249,7 +255,7 @@ export default function Accueil() {
             <EnTeteSection surTitre="Méthode" id="titre-methode" titre="Comment on travaille ensemble" />
             <ol className="grille-4">
               {ETAPES.map((e, i) => (
-                <li key={e.titre} className="carte flex flex-col gap-3 p-6">
+                <li key={e.titre} className="carte flex flex-col gap-3 p-6" data-apparition style={delai(i)}>
                   <span className="font-titre text-[34px] leading-none font-extrabold text-orange" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -263,7 +269,7 @@ export default function Accueil() {
 
         <section id="contact" className="section !pt-0" aria-labelledby="titre-contact">
           <div className="conteneur">
-            <div className="flex flex-col items-center gap-4 rounded-[28px] bg-orange px-7 py-11 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-[28px] bg-orange px-7 py-11 text-center" data-apparition>
               <h2 id="titre-contact" className="titre-2">
                 Un projet de site ou d’application ?
               </h2>
@@ -310,6 +316,7 @@ export default function Accueil() {
 
       <Pied />
       <Assistant />
+      <Apparitions />
     </>
   );
 }

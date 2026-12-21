@@ -17,7 +17,7 @@ export default function Bandeau({ cartes, sens, etroit, repetitions = 1, libelle
   const copies = Array.from({ length: repetitions * 2 }, (_, i) => i);
 
   return (
-    <div className={classes} role="region" aria-label={libelle} tabIndex={0}>
+    <div className={classes} role="region" aria-label={libelle} tabIndex={0} data-apparition>
       <div className="bandeau-piste">
         {copies.map((n) => (
           <ul key={n} className="flex" aria-hidden={n > 0 ? true : undefined} inert={n > 0}>
