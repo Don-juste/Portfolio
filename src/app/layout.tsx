@@ -39,6 +39,11 @@ export const metadata: Metadata = {
     title: TITRE_PAGE,
     description: DESCRIPTION,
   },
+  // Code de vérification Google Search Console, lu depuis Vercel.
+  // Pas un secret : Google l'affiche dans le code de la page. Absent = pas de balise.
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
