@@ -30,12 +30,13 @@ export default function Hero() {
               Je conçois des sites et des applications sur mesure qui rendent votre entreprise visible, sur Google
               comme sur ChatGPT.
             </p>
-            <div className="mt-1.5 flex flex-wrap gap-3">
-              <a href="#projets" className="bouton bouton-plein">
+            {/* Téléphone : deux boutons pleine largeur, l’un sous l’autre. Ordinateur : côte à côte. */}
+            <div className="mt-1.5 flex flex-col gap-3 min-[900px]:flex-row min-[900px]:flex-wrap">
+              <a href="#projets" className="bouton bouton-plein w-full min-[900px]:w-auto">
                 <ArrowRight size={20} aria-hidden="true" />
                 Voir mes projets
               </a>
-              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="bouton bouton-contour">
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="bouton bouton-contour w-full min-[900px]:w-auto">
                 <MessageCircle size={20} aria-hidden="true" />
                 Me contacter sur WhatsApp
               </a>

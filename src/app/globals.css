@@ -90,6 +90,11 @@ body {
   background: var(--color-orange);
 }
 
+/* Téléphone : le titre commence juste sous la barre de menu. */
+.section-hero {
+  padding-top: 20px;
+}
+
 .grille-hero,
 .grille-2,
 .grille-4,
